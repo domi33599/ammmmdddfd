@@ -1,0 +1,26 @@
+{
+  "traits": {
+    "gentle":  {"name": "온순함", "kind": "personality", "want": "얌전하고 순한 아이"},
+    "lively":  {"name": "활발함", "kind": "personality", "want": "기운이 넘치는 아이"},
+    "shy":     {"name": "낯가림", "kind": "personality", "want": "낯을 좀 가리는 아이"},
+    "social":  {"name": "사교적", "kind": "personality", "want": "누구에게나 잘 다가가는 아이"},
+    "crafty":  {"name": "손재주", "kind": "talent", "want": "손으로 뭔가 잘 만드는 아이"},
+    "musical": {"name": "음악적 재능", "kind": "talent", "want": "소리에 재능이 있는 아이"}
+  },
+  "conflicts": [["gentle", "lively"], ["shy", "social"]],
+  "tools": {
+    "observe": {"name": "관찰 도구", "kind": "personality", "icon": "lens", "desc": "성격을 모두 확인"},
+    "test":    {"name": "테스트 도구", "kind": "talent", "icon": "xylophone", "desc": "재능을 확인"}
+  },
+  "clues": [
+    {"traits": ["gentle", "shy"], "text": "눈이 마주치자 가만히 시선을 내린다."},
+    {"traits": ["gentle", "social"], "text": "손을 내밀면 조용히 그 위에 손을 얹는다."},
+    {"traits": ["lively", "social"], "text": "발소리가 들리면 앞쪽으로 다가온다."},
+    {"traits": ["lively", "musical"], "text": "발끝으로 바닥을 톡톡 두드리고 있다."},
+    {"traits": ["shy", "crafty"], "text": "구석에서 소매 끝 실을 만지작거린다."},
+    {"traits": ["crafty", "gentle"], "text": "담요를 몇 번이고 반듯하게 접어 놓는다."},
+    {"traits": ["musical", "shy"], "text": "아무도 없을 때만 작게 웅얼거리는 소리가 난다."},
+    {"traits": ["crafty", "lively"], "text": "잠금쇠를 유심히 보며 이리저리 돌려 본다."},
+    {"traits": ["musical", "social"], "text": "문의 종이 울리면 고개를 들고 소리를 낸다."}
+  ]
+}

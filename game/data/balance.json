@@ -1,0 +1,25 @@
+{
+  "total_days": 3,
+  "customers_per_day": [3, 5],
+  "supply_per_day": 4,
+  "purchase_limit": 2,
+  "capacity": 3,
+  "start_gold": 500,
+  "purchase_price": [80, 150],
+  "inspection_cost": 10,
+  "customer_max_budget": [150, 260],
+  "customer_two_wants_chance": 0.45,
+  "initial_offer_rate": [0.72, 0.88],
+  "human_second_personality_chance": 0.4,
+  "human_talent_chance": 0.55,
+  "human_public_trait_chance": 0.4,
+  "willing_base": 0.65,
+  "willing_evidence_bonus": 0.35,
+  "willing_absent_penalty": 0.05,
+  "haggle_tolerance": 1.15,
+  "price_step": 5,
+  "upgrades": {
+    "purchase_limit": {"name": "매입 한도 증가", "cost": 100, "amount": 1, "max_level": 1,
+      "desc": "하루에 매입할 수 있는 인간이 1명 늘어납니다."}
+  }
+}
