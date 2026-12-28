@@ -40,7 +40,9 @@ xvfb-run godot --path game -s tests/screenshots.gd -- 출력폴더
 ## Windows 빌드
 
 ```bash
-godot --headless --path game --export-release Windows
+game/tools/build_windows.sh
 ```
+
+결과는 `dist/`에 만들어진다. 저장소에는 zip만 올린다(exe는 GitHub 용량 제한 초과).
 
 글꼴: Galmuri (SIL OFL 1.1, `assets/fonts/OFL.md`). 그림: Codex 이미지 생성. 효과음: 코드로 합성.
