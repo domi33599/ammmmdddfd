@@ -22,9 +22,8 @@ float neon(vec2 d) {
 	if (id < 0.2) return 0.0;
 	float k = fract(id * 91.7);
 	float t = floor(TIME * 9.0);
-	float cut = step(0.86, k) * step(0.72, hash21(vec2(floor(t / 9.0), k))) * step(0.5, hash21(vec2(t, k)));
-	float wave = step(k, 0.2) * step(0.5, fract(TIME * 0.35 + k * 5.0)) * 0.45;
-	return 1.0 - cut * 0.8 - wave;
+	float cut = step(0.95, k) * step(0.72, hash21(vec2(floor(t / 9.0), k))) * step(0.5, hash21(vec2(t, k)));
+	return 1.0 - cut * 0.5;
 }
 
 void fragment() {
@@ -57,7 +56,7 @@ void fragment() {
 	col = mix(sky, col, step(0.5, c.a));
 
 	// neon: dim by day, full at night, with a dotted halo around each sign
-	float power = mix(0.35, 1.0, smoothstep(0.0, 0.75, g_night));
+	float power = mix(0.2, 0.7, smoothstep(0.0, 0.75, g_night));
 	float self = neon(d);
 	vec3 halo_col = vec3(0.0);
 	for (int i = 0; i < 16; i++) {
@@ -68,7 +67,7 @@ void fragment() {
 	}
 	float hb = max(halo_col.r, max(halo_col.g, halo_col.b));
 	halo_col *= band(clamp(hb, 0.0, 1.0), 5.0, d, 0.9) / max(hb, 0.001);
-	col += halo_col * power * 0.75;
+	col += halo_col * power * 0.5;
 	if (self > 0.0) col = mix(c.rgb * g_ambient.rgb * 0.75, c.rgb * 1.08 + 0.1, power * self);
 
 	// flying traffic: short light streaks on fixed lanes
